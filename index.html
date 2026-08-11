@@ -463,6 +463,135 @@
       transition: opacity 0.6s ease, transform 0.6s ease;
     }
     .reveal.on { opacity: 1; transform: none; }
+
+    /* ── HERO PHOTO ── */
+    .hero-photo {
+      width: 128px;
+      height: 128px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 1px solid var(--rule);
+      margin-bottom: 28px;
+    }
+    .hero-photo img,
+    .hero-photo svg { width: 100%; height: 100%; display: block; }
+
+    /* ── NAV (mobile) ── */
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 28px;
+      height: 28px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+    }
+    .nav-toggle span { display: block; width: 100%; height: 1px; background: var(--ink); }
+    .nav-mobile-panel {
+      display: none;
+      flex-direction: column;
+      position: fixed;
+      top: 60px; left: 0; right: 0;
+      z-index: 99;
+      background: var(--bg);
+      border-bottom: 1px solid var(--rule);
+      padding: 8px 5% 20px;
+    }
+    .nav-mobile-panel.open { display: flex; }
+    .nav-mobile-panel a {
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-light);
+      padding: 14px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .nav-mobile-panel a:last-child { border-bottom: none; }
+    @media (max-width: 720px) {
+      .nav-toggle { display: flex; }
+    }
+
+    /* ── TIMELINE (Experience / Education) ── */
+    .timeline {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 5% 80px;
+    }
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 32px;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .timeline-item:last-child { border-bottom: none; }
+    @media (max-width: 680px) {
+      .timeline-item { grid-template-columns: 1fr; gap: 8px; }
+    }
+    .timeline-date {
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-light);
+      padding-top: 4px;
+    }
+    .timeline-role {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      font-weight: 400;
+      margin-bottom: 8px;
+    }
+    .timeline-org {
+      font-family: var(--sans);
+      font-size: 0.85rem;
+      color: var(--ink-light);
+    }
+    .timeline-desc {
+      font-size: 0.9rem;
+      color: var(--ink-light);
+      line-height: 1.7;
+    }
+
+    /* ── AWARDS ── */
+    .awards-list {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 5% 80px;
+    }
+    .award-item {
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 24px;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .award-item:last-child { border-bottom: none; }
+    @media (max-width: 680px) {
+      .award-item { grid-template-columns: 1fr; gap: 6px; }
+    }
+    .award-year {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--accent);
+    }
+    .award-title {
+      font-family: var(--serif);
+      font-size: 1.05rem;
+      font-weight: 400;
+      margin-bottom: 4px;
+    }
+    .award-context {
+      font-size: 0.88rem;
+      color: var(--ink-light);
+      line-height: 1.6;
+    }
+
+    /* ── LANGUAGES ── */
+    .lang-facts { max-width: 480px; }
   </style>
 </head>
 <body>
@@ -470,15 +599,39 @@
 <nav>
   <div class="nav-name">Artur Cordeiro</div>
   <div class="nav-links">
-    <a href="#projects">Portfolio</a>
+    <a href="#experience">Experience</a>
+    <a href="#education">Education</a>
+    <a href="#projects">Work</a>
+    <a href="#personal">Personal</a>
+    <a href="#awards">Awards</a>
     <a href="#about">About</a>
     <a href="mailto:arturjvcordeiro@gmail.com">Contact</a>
   </div>
+  <button class="nav-toggle" aria-label="Toggle navigation menu" onclick="document.querySelector('.nav-mobile-panel').classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </button>
 </nav>
+<div class="nav-mobile-panel">
+  <a href="#experience">Experience</a>
+  <a href="#education">Education</a>
+  <a href="#projects">Work</a>
+  <a href="#personal">Personal</a>
+  <a href="#awards">Awards</a>
+  <a href="#about">About</a>
+  <a href="mailto:arturjvcordeiro@gmail.com">Contact</a>
+</div>
 
 <!-- ── HERO ── -->
 <div id="hero">
   <div class="hero-left reveal">
+    <!-- Swap this SVG placeholder for a real photo, e.g.:
+         <div class="hero-photo"><img src="assets/profile.jpg" alt="Artur Cordeiro"></div> -->
+    <div class="hero-photo">
+      <svg viewBox="0 0 128 128" role="img" aria-label="Profile photo placeholder">
+        <rect width="128" height="128" fill="#e8e5df"></rect>
+        <text x="50%" y="54%" text-anchor="middle" dominant-baseline="middle" font-family="Georgia, serif" font-size="42" fill="#5a5a55">AC</text>
+      </svg>
+    </div>
     <p class="hero-eyebrow">Robotics · AI · Computer Vision</p>
     <h1>Building robots<br>that see, act, and sometimes think.</h1>
     <p class="hero-sub">
@@ -505,6 +658,75 @@
       <div class="hero-fact">
         <span class="fact-label">Based in</span>
         <span class="fact-val">Porto, Portugal</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── EXPERIENCE ── -->
+<div class="rule"><hr></div>
+
+<div id="experience">
+  <div class="section-header">
+    <span class="section-label">Career</span>
+    <h2 class="section-title">Experience</h2>
+  </div>
+  <div class="timeline reveal">
+    <div class="timeline-item">
+      <div class="timeline-date">2022 — Present</div>
+      <div class="timeline-body">
+        <h3 class="timeline-role">R&D Software Engineer <span class="timeline-org">· INESC TEC, Porto</span></h3>
+        <p class="timeline-desc">
+          Robotic perception and manipulation for EU and national R&D projects — autonomous
+          logistics, aerospace inspection, shipyard robotics, and electronics dismantling.
+        </p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">[Start] — [End]</div>
+      <div class="timeline-body">
+        <h3 class="timeline-role">[Your Role] <span class="timeline-org">· [Company / Institution]</span></h3>
+        <p class="timeline-desc">[One or two lines on what you did and the impact.]</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">[Start] — [End]</div>
+      <div class="timeline-body">
+        <h3 class="timeline-role">[Your Role] <span class="timeline-org">· [Company / Institution]</span></h3>
+        <p class="timeline-desc">[One or two lines on what you did and the impact.]</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── EDUCATION ── -->
+<div class="rule"><hr></div>
+
+<div id="education">
+  <div class="section-header">
+    <span class="section-label">Academic</span>
+    <h2 class="section-title">Education</h2>
+  </div>
+  <div class="timeline reveal">
+    <div class="timeline-item">
+      <div class="timeline-date">[Year] — [Year]</div>
+      <div class="timeline-body">
+        <h3 class="timeline-role">PhD in Robotics & Computer Vision <span class="timeline-org">· [University]</span></h3>
+        <p class="timeline-desc">Final grade: 19/20. [Add thesis title / focus area here.]</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">[Year] — [Year]</div>
+      <div class="timeline-body">
+        <h3 class="timeline-role">[MSc Degree] <span class="timeline-org">· [University]</span></h3>
+        <p class="timeline-desc">[One line on thesis topic or focus area.]</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">[Year] — [Year]</div>
+      <div class="timeline-body">
+        <h3 class="timeline-role">[BSc Degree] <span class="timeline-org">· [University]</span></h3>
+        <p class="timeline-desc">[Optional one line.]</p>
       </div>
     </div>
   </div>
@@ -1033,12 +1255,24 @@
   </div>
 </div>
 
+
+</div><!-- /projects -->
+
+<!-- ── PERSONAL PROJECTS ── -->
+<div class="rule"><hr></div>
+
+<div id="personal">
+  <div class="section-header">
+    <span class="section-label">Side Projects</span>
+    <h2 class="section-title">Personal Projects</h2>
+  </div>
+
   <!-- ══════════════════════════════════
-       07  Calibration
+       01  Calibration (moved from Portfolio — open source)
   ══════════════════════════════════ -->
   <div class="project reveal">
     <div class="project-topbar">
-      <span class="project-num">07</span>
+      <span class="project-num">01</span>
       <h3 class="project-name">Robot-Sensor's Calibration · Aruco detection</h3>
     </div>
 
@@ -1085,7 +1319,91 @@
   </div>
 </div>
 
-</div><!-- /projects -->
+  <div class="rule"><hr></div>
+
+  <!-- ══════════════════════════════════
+       02  [Placeholder personal project]
+  ══════════════════════════════════ -->
+  <div class="project reveal">
+    <div class="project-topbar">
+      <span class="project-num">02</span>
+      <h3 class="project-name">[Personal Project Name]</h3>
+    </div>
+
+    <div class="project-media">
+      <div class="media-primary">
+        <div class="media-placeholder">Add a screenshot, GIF, or video here</div>
+      </div>
+    </div>
+
+    <div class="project-info-row" style="grid-template-columns: 1fr;">
+      <div>
+        <p class="project-tagline">[Short tagline]</p>
+        <p class="project-desc">[Describe what this project does, why you built it, and what you learned.]</p>
+        <div class="project-tech">
+          <span class="tech-pill">[Tech]</span>
+          <span class="tech-pill">[Tech]</span>
+        </div>
+        <div class="project-links">
+          <a href="#" class="proj-link">GitHub →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /personal -->
+
+<!-- ── AWARDS ── -->
+<div class="rule"><hr></div>
+
+<div id="awards">
+  <div class="section-header">
+    <span class="section-label">Recognition</span>
+    <h2 class="section-title">Awards</h2>
+  </div>
+  <div class="awards-list reveal">
+    <div class="award-item">
+      <span class="award-year">2025</span>
+      <div class="award-body">
+        <h3 class="award-title">[Award Name]</h3>
+        <p class="award-context">Mari4Yard — Horizon Europe shipyard mobile-manipulation project.</p>
+      </div>
+    </div>
+    <div class="award-item">
+      <span class="award-year">[Year]</span>
+      <div class="award-body">
+        <h3 class="award-title">[Award Name]</h3>
+        <p class="award-context">[Issuer / context — why you received it.]</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── LANGUAGES ── -->
+<div class="rule"><hr></div>
+
+<div id="languages">
+  <div class="section-header">
+    <span class="section-label">Skills</span>
+    <h2 class="section-title">Languages</h2>
+  </div>
+  <div style="max-width:1200px; margin:0 auto; padding:0 5% 80px;">
+    <div class="hero-facts lang-facts reveal">
+      <div class="hero-fact">
+        <span class="fact-label">Portuguese</span>
+        <span class="fact-val">[Native]</span>
+      </div>
+      <div class="hero-fact">
+        <span class="fact-label">English</span>
+        <span class="fact-val">[Fluent / Professional]</span>
+      </div>
+      <div class="hero-fact">
+        <span class="fact-label">[Language]</span>
+        <span class="fact-val">[Level]</span>
+      </div>
+    </div>
+  </div>
+</div>
 
 <!-- ── ABOUT ── -->
 <div id="about">
@@ -1147,6 +1465,13 @@
       container.innerHTML = `<img src="${src}" alt="">`;
     }
   }
+
+  /* Mobile nav: close panel after selecting a link */
+  document.querySelectorAll('.nav-mobile-panel a').forEach(a => {
+    a.addEventListener('click', () => {
+      document.querySelector('.nav-mobile-panel').classList.remove('open');
+    });
+  });
 </script>
 </body>
 </html>
