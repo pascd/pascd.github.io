@@ -16,124 +16,341 @@
 {"@context":"https://schema.org","@type":"Person","name":"Pedro Afonso Dias","jobTitle":"Robotics & AI Researcher","affiliation":{"@type":"Organization","name":"INESC TEC (CRIIS)"},"email":"mailto:pedro.a.dias@inesctec.pt","image":"https://avatars.githubusercontent.com/u/115426420?v=4","url":"https://pascd.github.io/","sameAs":["https://github.com/pascd","https://www.linkedin.com/in/pedro-afonso-dias/","https://orcid.org/0009-0001-2476-9223","https://scholar.google.com/citations?user=jatPAM4AAAAJ&hl=pt-PT"]}
 </script>
 <style>
-:root{--bg:#fff;--fg:#17202a;--muted:#5b6b7a;--accent:#0b6e99;--card:#f4f7f9;--border:#dce5ea}
-@media(prefers-color-scheme:dark){:root{--bg:#10161c;--fg:#e8eef3;--muted:#a7b6c2;--accent:#5ec2e8;--card:#18222b;--border:#2a3945}}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--fg);line-height:1.6}
-a{color:var(--accent)}a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.skip{position:absolute;left:-9999px}.skip:focus{left:1rem;top:1rem;background:var(--card);padding:.5rem 1rem;z-index:10}
-.wrap{max-width:880px;margin:0 auto;padding:2rem 1.25rem 4rem}
-header{display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap}
-header img{width:150px;height:150px;border-radius:50%;object-fit:cover;border:3px solid var(--border)}
-h1{margin:.2rem 0;font-size:2.2rem;line-height:1.15}.role{color:var(--muted);font-size:1.1rem;margin:.2rem 0}
-.links{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem}
-.links a{border:1px solid var(--border);border-radius:999px;padding:.25rem .8rem;text-decoration:none;background:var(--card)}
-nav{display:flex;flex-wrap:wrap;gap:1rem;margin:2rem 0;padding:.8rem 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
-nav a{text-decoration:none;font-weight:600}
-section{margin-top:2.5rem}h2{font-size:1.5rem;border-bottom:2px solid var(--accent);padding-bottom:.3rem}
-.item{margin:1.2rem 0}.when{color:var(--muted);font-size:.92rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
-h3{margin:.2rem 0}.tags span{display:inline-block;background:var(--card);border:1px solid var(--border);border-radius:999px;padding:.1rem .7rem;margin:.15rem;font-size:.9rem}
-.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem}
-footer{margin-top:3rem;color:var(--muted);font-size:.92rem;border-top:1px solid var(--border);padding-top:1rem}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+:root{
+  --bg:#faf9f7;--surface:#fff;--ink:#1a1a18;--muted:#55534e;--rule:#e2e0db;
+  --accent:#b23a17;--accent-soft:#f6e8e2;--media:#e8e5df;
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media(prefers-color-scheme:dark){
+  :root{--bg:#141210;--surface:#1d1a17;--ink:#f0ece6;--muted:#b8b0a4;--rule:#37312b;
+  --accent:#ff8a66;--accent-soft:#33231d;--media:#26221e}
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.65}
+a{color:inherit}
+a:focus-visible,video:focus-visible,iframe:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+img,video,iframe{display:block;max-width:100%}
+.skip{position:absolute;left:-9999px;top:0;background:var(--surface);padding:.6rem 1rem;z-index:200}
+.skip:focus{left:1rem;top:1rem}
+
+/* Nav */
+nav{position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.nav-in{max-width:1200px;margin:0 auto;padding:0 5%;height:60px;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.nav-name{font-family:var(--serif);font-size:1.1rem;text-decoration:none;white-space:nowrap}
+.nav-links{display:flex;gap:1.6rem;overflow-x:auto;scrollbar-width:none}
+.nav-links a{font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-decoration:none;white-space:nowrap;padding:.4rem 0}
+.nav-links a:hover{color:var(--accent)}
+
+/* Hero */
+.hero{max-width:1200px;margin:0 auto;padding:5.5rem 5% 4.5rem;display:grid;grid-template-columns:1.15fr .85fr;gap:4rem;align-items:end}
+.eyebrow{font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:1.2rem;font-weight:600}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.8rem,6vw,4.4rem);line-height:1.05}
+h1 em{font-style:italic;color:var(--muted)}
+.hero-sub{margin-top:1.6rem;color:var(--muted);max-width:34rem;font-size:1.05rem}
+.hero-contacts{margin-top:2rem;display:flex;gap:1.4rem;flex-wrap:wrap}
+.hero-contacts a{font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:2px}
+.hero-contacts a:hover{color:var(--accent);border-color:var(--accent)}
+.hero-side{display:grid;gap:1.6rem}
+.portrait{width:190px;height:190px;object-fit:cover;border-radius:50%;border:1px solid var(--rule);justify-self:start}
+.facts{border-top:1px solid var(--rule)}
+.fact{display:flex;justify-content:space-between;gap:1rem;padding:.8rem 0;border-bottom:1px solid var(--rule);font-size:.9rem}
+.fact dt{color:var(--muted)} .fact dd{font-weight:600;text-align:right}
+
+/* Sections */
+section{max-width:1200px;margin:0 auto;padding:4rem 5% 1rem}
+.sec-head{display:flex;align-items:baseline;gap:1.2rem;border-top:1px solid var(--rule);padding-top:2.6rem;margin-bottom:2.4rem;flex-wrap:wrap}
+.sec-label{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:600;white-space:nowrap}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.7rem,3.2vw,2.3rem);line-height:1.15}
+.lede{color:var(--muted);max-width:46rem;margin-bottom:1rem}
+.lede+.lede{margin-top:.8rem}
+
+/* Project showcase */
+.showcase{margin-bottom:4rem}
+.show-top{display:flex;align-items:baseline;gap:1.2rem;padding-bottom:1rem;border-bottom:1px solid var(--rule);margin-bottom:1.6rem;flex-wrap:wrap}
+.show-num{font-family:var(--serif);font-style:italic;color:var(--muted)}
+.show-name{font-family:var(--serif);font-weight:400;font-size:clamp(1.5rem,2.8vw,2rem);line-height:1.1;flex:1}
+.badge{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600;white-space:nowrap}
+.media{position:relative;aspect-ratio:16/9;background:var(--media);overflow:hidden;border:1px solid var(--rule)}
+.media video,.media iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:contain;background:#000}
+figcaption{color:var(--muted);font-size:.9rem;margin-top:.7rem}
+.show-grid{display:grid;grid-template-columns:1.4fr .6fr;gap:2.5rem;margin-top:1.6rem}
+.show-grid p{color:var(--muted)}
+.show-grid p+p{margin-top:.8rem}
+.meta{border-top:1px solid var(--rule);font-size:.92rem}
+.meta div{display:flex;justify-content:space-between;gap:1rem;padding:.65rem 0;border-bottom:1px solid var(--rule)}
+.meta span:first-child{color:var(--muted)} .meta span:last-child{font-weight:600;text-align:right}
+.tags{margin-top:1rem}
+.tags span{display:inline-block;background:var(--accent-soft);border-radius:999px;padding:.15rem .75rem;margin:.15rem .1rem;font-size:.85rem}
+.text-link{color:var(--accent);font-weight:600;text-decoration:none;border-bottom:1px solid var(--accent)}
+.text-link:hover{text-decoration:underline}
+
+/* Video pair */
+.video-pair{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.video-card h3{font-family:var(--serif);font-weight:400;font-size:1.3rem;margin:1rem 0 .4rem}
+.video-card p{color:var(--muted);font-size:.95rem}
+
+/* Repo cards */
+.repos{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.2rem}
+.repo{background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:1.4rem;display:flex;flex-direction:column;gap:.7rem;transition:border-color .2s,transform .2s}
+.repo:hover{border-color:var(--accent);transform:translateY(-2px)}
+.repo h3{font-family:var(--serif);font-weight:400;font-size:1.3rem}
+.repo h3 a{text-decoration:none}.repo h3 a:hover{color:var(--accent)}
+.repo p{color:var(--muted);font-size:.95rem;flex:1}
+.repo-foot{display:flex;gap:1.1rem;font-size:.85rem;color:var(--muted);align-items:center;flex-wrap:wrap}
+.lang::before{content:"";display:inline-block;width:.65rem;height:.65rem;border-radius:50%;background:#3572A5;margin-right:.4rem;vertical-align:-1px}
+
+/* Timeline / lists */
+.item{display:grid;grid-template-columns:210px 1fr;gap:2rem;padding:1.6rem 0;border-bottom:1px solid var(--rule)}
+.item:first-of-type{border-top:1px solid var(--rule)}
+.when{color:var(--muted);font-size:.85rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;padding-top:.25rem}
+.item h3{font-family:var(--serif);font-weight:400;font-size:1.3rem;margin-bottom:.5rem}
+.item p,.item li{color:var(--muted)}
+.item ul{padding-left:1.1rem}.item li{margin:.45rem 0}
+.item strong{color:var(--ink)}
+.pub{display:grid;grid-template-columns:3rem 1fr;gap:1.2rem;padding:1.4rem 0;border-bottom:1px solid var(--rule)}
+.pub:first-of-type{border-top:1px solid var(--rule)}
+.pub-num{font-family:var(--serif);font-style:italic;color:var(--muted);font-size:1.1rem}
+.pub h3{font-family:var(--serif);font-weight:400;font-size:1.25rem;margin-bottom:.35rem}
+.pub p{color:var(--muted);font-size:.95rem}
+
+footer{max-width:1200px;margin:4rem auto 0;padding:2rem 5% 3rem;border-top:1px solid var(--rule);color:var(--muted);font-size:.92rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+
+@media(max-width:820px){
+  .hero{grid-template-columns:1fr;padding-top:3.5rem;gap:2.5rem}
+  .show-grid,.video-pair{grid-template-columns:1fr}
+  .item{grid-template-columns:1fr;gap:.5rem}
+  .nav-name{display:none}
+  .nav-in{justify-content:flex-start}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important;animation:none!important}
+}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="wrap">
-<header>
-<img src="https://avatars.githubusercontent.com/u/115426420?v=4" alt="Portrait of Pedro Afonso Dias" width="150" height="150">
+<nav aria-label="Sections"><div class="nav-in">
+<a class="nav-name" href="#top">Pedro Afonso Dias</a>
+<div class="nav-links">
+<a href="#about">About</a><a href="#demonstrations">Demonstrations</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#publications">Publications</a><a href="#awards">Awards</a><a href="#contact">Contact</a>
+</div>
+</div></nav>
+
+<header class="hero" id="top">
 <div>
-<h1>Pedro Afonso Dias</h1>
-<p class="role">Robotics &amp; AI Researcher · INESC TEC (CRIIS)</p>
-<p class="role">PhD Candidate in Electrical and Computer Engineering · UTAD</p>
-<div class="links">
-<a href="mailto:pedro.a.dias@inesctec.pt">pedro.a.dias@inesctec.pt</a>
+<p class="eyebrow">Robotics &amp; AI Researcher · INESC TEC (CRIIS)</p>
+<h1>Pedro Afonso <em>Dias</em></h1>
+<p class="hero-sub">I build autonomous and collaborative robotic systems for real industrial contexts — with a focus on robotic disassembly, Learning from Demonstration, motion planning and perception. PhD candidate at UTAD, supported by FCT.</p>
+<div class="hero-contacts">
+<a href="mailto:pedro.a.dias@inesctec.pt">Email</a>
 <a href="https://github.com/pascd">GitHub</a>
 <a href="https://www.linkedin.com/in/pedro-afonso-dias/">LinkedIn</a>
-<a href="https://orcid.org/0009-0001-2476-9223">ORCID 0009-0001-2476-9223</a>
+<a href="https://orcid.org/0009-0001-2476-9223">ORCID</a>
 <a href="https://scholar.google.com/citations?user=jatPAM4AAAAJ&amp;hl=pt-PT">Google Scholar</a>
 </div>
 </div>
-</header>
-<nav aria-label="Sections">
-<a href="#about">About</a><a href="#research">Research</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#publications">Publications</a><a href="#awards">Awards</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
-</nav>
-<main id="main">
-<section id="about"><h2>About</h2>
-<p>I am a researcher in Robotics, Automation and Artificial Intelligence at INESC TEC (CRIIS), developing autonomous and collaborative robotic systems for real industrial contexts. My work focuses on motion planning, Learning from Demonstration (LfD), robotic perception and human–robot interaction.</p>
-<p>As a PhD candidate, I research autonomous robotic disassembly — adaptive LfD architectures, multisensory robotic cells and deep-learning perception — to increase the role of robots in complex, safe and efficient industrial processes, including multi-product remanufacturing. My doctoral research is supported by a scholarship from the Portuguese Foundation for Science and Technology (FCT).</p>
-</section>
-<section id="research"><h2>Featured research</h2>
-<div class="card">
-<h3>relay-d</h3>
-<p>An open-source Learning-from-Demonstration toolkit for ROS 2 covering the full loop: synchronised demonstration recording, success/failure labelling, dataset conversion (robomimic and LeRobot), policy training, on-robot inference with safety limits, and DAgger / residual reinforcement learning. It is the main tool proposed in my doctoral research, validated on a Universal Robots UR5 disassembly cell.</p>
-<p class="tags"><span>ROS 2</span><span>Python</span><span>Imitation Learning</span><span>DAgger</span><span>Reinforcement Learning</span><span>UR5</span></p>
-<p><a href="https://github.com/INESCTEC/relay-d">View relay-d on GitHub</a></p>
+<div class="hero-side">
+<img class="portrait" src="https://avatars.githubusercontent.com/u/115426420?v=4" alt="Portrait of Pedro Afonso Dias" width="190" height="190">
+<dl class="facts">
+<div class="fact"><dt>Based in</dt><dd>Porto, Portugal</dd></div>
+<div class="fact"><dt>Researcher</dt><dd>INESC TEC (CRIIS), since 2023</dd></div>
+<div class="fact"><dt>PhD</dt><dd>UTAD — robotic disassembly with LfD</dd></div>
+<div class="fact"><dt>Recognition</dt><dd>Best National Dissertation in Robotics</dd></div>
+</dl>
 </div>
-<div class="item"><h3><a href="https://ibot4crms.com/">iBot4CRMs</a> (2025 — present)</h3>
-<p>AI-driven robotics to reduce Europe's dependence on imported raw materials: integrated smart robotic systems for recovery and recycling of critical raw materials from urban waste, with human-centred collaborative AI.</p></div>
-<div class="item"><h3><a href="https://bioshoesforall.pt/">BioShoes4All</a> (2023 — present)</h3>
-<p>Automation for the Portuguese footwear industry: robotic roughing and gluing processes, industrial simulation, and autonomous mobile robots for internal transport.</p></div>
+</header>
+
+<main id="main">
+<section id="about">
+<div class="sec-head"><span class="sec-label">01 · About</span><h2>Robots that learn to take<br>the world apart — carefully.</h2></div>
+<p class="lede">I am a researcher in Robotics, Automation and Artificial Intelligence at INESC TEC (CRIIS), developing autonomous and collaborative robotic systems for real industrial contexts. My work focuses on motion planning, Learning from Demonstration (LfD), robotic perception and human–robot interaction.</p>
+<p class="lede">As a PhD candidate, I research autonomous robotic disassembly — adaptive LfD architectures, multisensory robotic cells and deep-learning perception — to increase the role of robots in complex, safe and efficient industrial processes, including multi-product remanufacturing. My doctoral research is supported by a scholarship from the Portuguese Foundation for Science and Technology (FCT).</p>
+<p class="tags"><span>ROS / ROS 2</span><span>MoveIt</span><span>Motion planning</span><span>Learning from Demonstration</span><span>Imitation learning</span><span>Robotic perception</span><span>Deep learning</span><span>Human–robot interaction</span><span>LLM integration</span><span>Industrial robotic cells</span><span>AMR</span><span>Python</span><span>C / POSIX</span></p>
 </section>
-<section id="experience"><h2>Experience</h2>
-<div class="item"><p class="when">September 2023 — Present · Porto, Portugal</p>
-<h3>Researcher · INESC TEC — CRIIS</h3>
+
+<section id="demonstrations">
+<div class="sec-head"><span class="sec-label">02 · Demonstrations</span><h2>See the work</h2></div>
+
+<article class="showcase">
+<div class="show-top"><span class="show-num">01</span><h3 class="show-name">relay-d — Learning from Demonstration, end to end</h3><span class="badge">Featured · Open source</span></div>
+<figure>
+<div class="media">
+<video controls preload="none" poster="https://raw.githubusercontent.com/INESCTEC/relay-d/main/site/media/poster.jpg" aria-label="relay-d demonstration video: from demonstrations to a running policy">
+<source src="https://raw.githubusercontent.com/INESCTEC/relay-d/main/site/media/demo.mp4" type="video/mp4">
+<track kind="captions" src="https://raw.githubusercontent.com/INESCTEC/relay-d/main/site/media/demo.vtt" srclang="en" label="English" default>
+Your browser does not support embedded video. <a href="https://github.com/INESCTEC/relay-d">Watch it via the relay-d repository</a>.
+</video>
+</div>
+<figcaption>The full relay-d loop in 2:09 — describe what to record, record demonstrations, review and label them, convert to a dataset, train a policy, and run it on the robot.</figcaption>
+</figure>
+<div class="show-grid">
+<div>
+<p>An open-source Learning-from-Demonstration toolkit for ROS 2 covering the full loop: synchronised demonstration recording, success/failure labelling, dataset conversion (robomimic and LeRobot), policy training, on-robot inference with safety limits, and DAgger / residual reinforcement learning.</p>
+<p>It is the main tool proposed in my doctoral research, currently <strong>being validated</strong> on a Universal Robots UR5 disassembly cell.</p>
+<p class="tags"><span>ROS 2</span><span>Python</span><span>Imitation Learning</span><span>DAgger</span><span>Reinforcement Learning</span><span>UR5</span></p>
+</div>
+<div class="meta">
+<div><span>Repository</span><span><a class="text-link" href="https://github.com/INESCTEC/relay-d">INESCTEC/relay-d</a></span></div>
+<div><span>Language</span><span>Python</span></div>
+<div><span>Interfaces</span><span>GUI · CLI · Python API</span></div>
+<div><span>Formats</span><span>robomimic · LeRobot</span></div>
+</div>
+</div>
+</article>
+
+<article class="showcase">
+<div class="show-top"><span class="show-num">02</span><h3 class="show-name">iBot4CRMs — AI-driven robotics for critical raw materials</h3><span class="badge">Horizon Europe</span></div>
+<div class="video-pair">
+<div class="video-card">
+<div class="media"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/D5X5LWulaIM" title="iBot4CRMs project video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<h3>Project film</h3>
+<p>Integrated smart robotic systems to recover and recycle critical raw materials from urban waste, with human-centred collaborative AI.</p>
+</div>
+<div class="video-card">
+<div class="media"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/h4f4l69icKM" title="iBot4CRMs consortium visits the INESC TEC iiLab in Porto" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<h3>Inside the iiLab, Porto</h3>
+<p>The consortium visiting INESC TEC's Industry and Innovation Lab — robotic dismantling, sorting and recovery operations for e-waste disassembly.</p>
+</div>
+</div>
+<div class="show-grid">
+<div>
+<p>My contribution spans human–robot interaction with LLMs, LfD algorithms for complex industrial tasks, robotic perception for detecting and removing small fasteners, and an autonomous cell for automatic screw removal.</p>
+</div>
+<div class="meta">
+<div><span>Project</span><span><a class="text-link" href="https://ibot4crms.com/">ibot4crms.com</a></span></div>
+<div><span>Role</span><span>Researcher, INESC TEC</span></div>
+<div><span>Since</span><span>2025</span></div>
+</div>
+</div>
+</article>
+
+<article class="showcase">
+<div class="show-top"><span class="show-num">03</span><h3 class="show-name">BioShoes4All — automation for the footwear industry</h3><span class="badge">PRR</span></div>
+<div class="show-grid" style="margin-top:0">
+<div>
+<p>Robotic roughing and gluing processes, industrial simulation, and autonomous mobile robots for internal transport — bringing automation to the Portuguese footwear industry in transition to a sustainable bioeconomy.</p>
+</div>
+<div class="meta">
+<div><span>Project</span><span><a class="text-link" href="https://bioshoesforall.pt/">bioshoesforall.pt</a></span></div>
+<div><span>Role</span><span>Researcher, INESC TEC</span></div>
+<div><span>Since</span><span>2023</span></div>
+</div>
+</div>
+</article>
+</section>
+
+<section id="projects">
+<div class="sec-head"><span class="sec-label">03 · Open source</span><h2>Projects &amp; repositories</h2></div>
+<p class="lede">Tools I build and maintain in the open — mostly Python, at the intersection of robotics, LLMs and research workflows. Full list on <a class="text-link" href="https://github.com/pascd?tab=repositories">GitHub</a>.</p>
+<div class="repos" style="margin-top:2rem">
+<article class="repo">
+<h3><a href="https://github.com/INESCTEC/relay-d">relay-d</a></h3>
+<p>Record, convert, train and run Learning-from-Demonstration robot policies on ROS 2, in one app (GUI, CLI or Python) — robomimic and LeRobot. The main tool of my PhD.</p>
+<div class="repo-foot"><span class="lang">Python</span><span>★ 1</span><span>INESCTEC</span></div>
+</article>
+<article class="repo">
+<h3><a href="https://github.com/pascd/NativaGPT">NativaGPT</a></h3>
+<p>A conversational, tool-using assistant for robotic cells: any OpenAI-compatible LLM plus MCP tool-calling — shell/ROS commands, MCP functions and retrieval over a local knowledge base.</p>
+<div class="repo-foot"><span class="lang">Python</span><span>LLM · MCP · ROS</span></div>
+</article>
+<article class="repo">
+<h3><a href="https://github.com/pascd/ReviewbyGPT">ReviewbyGPT</a></h3>
+<p>Automates systematic literature reviews: extracts PDF text, scores and extracts data with a YAML-configured LLM pipeline, and writes a formatted Excel report.</p>
+<div class="repo-foot"><span class="lang">Python</span><span>CLI · LLM</span></div>
+</article>
+<article class="repo">
+<h3><a href="https://github.com/pascd/vlm-api-server">vlm-api-server</a></h3>
+<p>A REST API for vision-language models: send text and images to a LLaVA model via transformers and Flask-RESTful, with CUDA support.</p>
+<div class="repo-foot"><span class="lang">Python</span><span>VLM · REST API</span></div>
+</article>
+<article class="repo">
+<h3><a href="https://github.com/pascd/syst_review_tools">syst_review_tools</a></h3>
+<p>A modular toolkit for BibTeX management, DOI metadata retrieval via CrossRef and bibliographic quality assurance for systematic reviews.</p>
+<div class="repo-foot"><span class="lang">Python</span><span>★ 1</span><span>BibTeX · DOI</span></div>
+</article>
+<article class="repo">
+<h3><a href="https://github.com/pascd">More on GitHub →</a></h3>
+<p>Profile, experiments and this website's source. Follow along for new tools from the lab.</p>
+<div class="repo-foot"><span>github.com/pascd</span></div>
+</article>
+</div>
+</section>
+
+<section id="experience">
+<div class="sec-head"><span class="sec-label">04 · Experience</span><h2>Where I've worked</h2></div>
+<div class="item"><p class="when">Sep 2023 — Present<br>Porto, Portugal</p>
+<div><h3>Researcher · INESC TEC — CRIIS</h3>
 <ul>
 <li><strong>iBot4CRMs:</strong> human–robot interaction integrating LLMs with speech-to-text/text-to-speech; LfD algorithms for complex industrial tasks; robotic perception for detecting and removing small fasteners; systematic literature review on robotic disassembly; autonomous cell for automatic screw removal; multimodal data-collection platform (robot joints, efforts and positions, motion capture and vision) for high-precision LfD datasets; technical management and team coordination.</li>
 <li><strong>BioShoes4All:</strong> analysis of upper and sole production processes and automation bottlenecks; robotic solutions for roughing and gluing; industrial simulation environments in VisualComponents; selection of autonomous mobile robots (AMR) and technical consultancy for their industrial integration.</li>
 <li><strong>Cross-cutting:</strong> reproducible development environments based on Distrobox and Podman.</li>
-</ul></div>
-<div class="item"><p class="when">February — July 2025 · Porto, Portugal</p>
-<h3>Invited Lecturer · ISEP</h3>
-<p>Taught Computational Systems (SISTC), 2nd year of the BSc in Electrical and Computer Engineering: operating systems, concurrent and distributed programming in C/POSIX on UNIX/GNU/Linux, processes and threads, memory management, IPC (signals, shared memory, pipes, message queues, semaphores, mutexes), sockets and TCP/UDP, RPC and SOAP/REST web services, with a strong practical component.</p></div>
-<div class="item"><p class="when">March 2025 · Gondomar, Portugal</p>
-<h3>INESC TEC dissemination stand · Mostra UP 2025</h3>
-<p>Presented research and robotic solutions to academic and general audiences, promoting knowledge transfer and institutional visibility.</p></div>
+</ul></div></div>
+<div class="item"><p class="when">Feb — Jul 2025<br>Porto, Portugal</p>
+<div><h3>Invited Lecturer · ISEP</h3>
+<p>Taught Computational Systems (SISTC), 2nd year of the BSc in Electrical and Computer Engineering: operating systems, concurrent and distributed programming in C/POSIX on UNIX/GNU/Linux, processes and threads, memory management, IPC (signals, shared memory, pipes, message queues, semaphores, mutexes), sockets and TCP/UDP, RPC and SOAP/REST web services, with a strong practical component.</p></div></div>
+<div class="item"><p class="when">Mar 2025<br>Gondomar, Portugal</p>
+<div><h3>INESC TEC dissemination stand · Mostra UP 2025</h3>
+<p>Presented research and robotic solutions to academic and general audiences, promoting knowledge transfer and institutional visibility.</p></div></div>
 </section>
-<section id="education"><h2>Education</h2>
-<div class="item"><p class="when">February 2025 — Present · UTAD</p>
-<h3>PhD in Electrical and Computer Engineering</h3>
-<p>Thesis: <em>Automatic Multi-Product Disassembly for Remanufacturing with Robotic Manipulators using Learning from Demonstration</em>. Adaptive LfD architecture, multisensory demonstration-capture cell, disassembly datasets, generalisation across operators and object instances, and deep-neural-network detection, segmentation and pose estimation of small technical components. FCT doctoral scholarship (<a href="https://doi.org/10.54499/2025.04850.BD">doi:10.54499/2025.04850.BD</a>).</p></div>
-<div class="item"><p class="when">2022 — 2024 · ISEP</p>
-<h3>MSc in Electrical and Computer Engineering — Automation and Systems</h3>
-<p>Final grade 17/20. Dissertation <em>Path Planning for a Robotic Manipulator in Constrained Workspaces</em>, developed at INESC TEC with ROS and MoveIt, graded 20/20 and distinguished as the Best National Dissertation in Robotics.</p></div>
-<div class="item"><p class="when">2019 — 2022 · ISEP</p>
-<h3>BSc in Electrical and Computer Engineering</h3>
-<p>Final grade 14/20. Final project: comparison of IMUs and development of a driver for the STIM300 sensor for communication with the PX4 autopilot.</p></div>
-<div class="item"><p class="when">July 2025 · Imperial College London</p>
-<h3>Imperial Robotics Summer School</h3>
-<p>Social-robotics system for studying linguistic indicators for early dementia detection, integrating vision-language models, natural verbal interaction and multimodal synchronisation of speech, gesture and response timing.</p></div>
-<div class="item"><p class="when">2025 · TecMinho</p>
-<h3>Agile Project/Product Management with Scrum and Kanban</h3>
-<p>Scrum, Kanban, ScrumBan, agile at scale, Jira and PMP planning. Final grade 5/5.</p></div>
+
+<section id="education">
+<div class="sec-head"><span class="sec-label">05 · Education</span><h2>Formation</h2></div>
+<div class="item"><p class="when">Feb 2025 — Present<br>UTAD</p>
+<div><h3>PhD in Electrical and Computer Engineering</h3>
+<p>Thesis: <em>Automatic Multi-Product Disassembly for Remanufacturing with Robotic Manipulators using Learning from Demonstration</em>. Adaptive LfD architecture, multisensory demonstration-capture cell, disassembly datasets, generalisation across operators and object instances, and deep-neural-network detection, segmentation and pose estimation of small technical components. FCT doctoral scholarship (<a class="text-link" href="https://doi.org/10.54499/2025.04850.BD">doi:10.54499/2025.04850.BD</a>).</p></div></div>
+<div class="item"><p class="when">2022 — 2024<br>ISEP</p>
+<div><h3>MSc in Electrical and Computer Engineering — Automation and Systems</h3>
+<p>Final grade 17/20. Dissertation <em>Path Planning for a Robotic Manipulator in Constrained Workspaces</em>, developed at INESC TEC with ROS and MoveIt, graded 20/20 and distinguished as the Best National Dissertation in Robotics.</p></div></div>
+<div class="item"><p class="when">2019 — 2022<br>ISEP</p>
+<div><h3>BSc in Electrical and Computer Engineering</h3>
+<p>Final grade 14/20. Final project: comparison of IMUs and development of a driver for the STIM300 sensor for communication with the PX4 autopilot.</p></div></div>
+<div class="item"><p class="when">Jul 2025<br>Imperial College London</p>
+<div><h3>Imperial Robotics Summer School</h3>
+<p>Social-robotics system for studying linguistic indicators for early dementia detection, integrating vision-language models, natural verbal interaction and multimodal synchronisation of speech, gesture and response timing.</p></div></div>
+<div class="item"><p class="when">2025<br>TecMinho</p>
+<div><h3>Agile Project/Product Management with Scrum and Kanban</h3>
+<p>Scrum, Kanban, ScrumBan, agile at scale, Jira and PMP planning. Final grade 5/5.</p></div></div>
 </section>
-<section id="publications"><h2>Publications</h2>
-<div class="item"><h3>Robot Path Planning: from Analytical to Computer Intelligence Approaches</h3>
-<p>Pedro A. Dias, João Pedro Carvalho de Souza, E. J. Solteiro Pires, Vítor Filipe, Daniel Figueiredo, Luís F. Rocha &amp; Manuel F. Silva. <em>Journal of Intelligent &amp; Robotic Systems</em>, vol. 111, article 112, 2025 (Springer).</p></div>
-<div class="item"><h3>Friday: The Versatile Mobile Manipulator Robot</h3>
-<p>João P. C. de Souza, Artur J. Cordeiro, Pedro A. Dias &amp; Luís F. Rocha. <em>European Robotics Forum 2025</em>, Springer Proceedings in Advanced Robotics, vol. 36, pp. 61–67.</p></div>
-<div class="item"><h3>A ROS-Based Modular Action Server for Efficient Motion Planning in Robotic Manipulators</h3>
-<p>Pedro A. Dias, João C. Souza, Luís F. Rocha, Daniel Figueiredo &amp; Manuel F. Silva. <em>IEEE 7th Iberian Robotics Conference (ROBOT)</em>, pp. 1–7, 2024.</p></div>
-<div class="item"><h3>The Role of Robotics: Automation in Shoe Manufacturing</h3>
-<p>Pedro A. Dias, Marcelo R. Petry &amp; Luís F. Rocha. <em>IEEE/ASME International Conference on Mechatronic and Embedded Systems and Applications (MESA)</em>, pp. 1–8, 2024.</p></div>
+
+<section id="publications">
+<div class="sec-head"><span class="sec-label">06 · Publications</span><h2>Selected publications</h2></div>
+<div class="pub"><span class="pub-num">01</span><div>
+<h3>Robot Path Planning: from Analytical to Computer Intelligence Approaches</h3>
+<p>Pedro A. Dias, João Pedro Carvalho de Souza, E. J. Solteiro Pires, Vítor Filipe, Daniel Figueiredo, Luís F. Rocha &amp; Manuel F. Silva. <em>Journal of Intelligent &amp; Robotic Systems</em>, vol. 111, article 112, 2025 (Springer).</p></div></div>
+<div class="pub"><span class="pub-num">02</span><div>
+<h3>Friday: The Versatile Mobile Manipulator Robot</h3>
+<p>João P. C. de Souza, Artur J. Cordeiro, Pedro A. Dias &amp; Luís F. Rocha. <em>European Robotics Forum 2025</em>, Springer Proceedings in Advanced Robotics, vol. 36, pp. 61–67.</p></div></div>
+<div class="pub"><span class="pub-num">03</span><div>
+<h3>A ROS-Based Modular Action Server for Efficient Motion Planning in Robotic Manipulators</h3>
+<p>Pedro A. Dias, João C. Souza, Luís F. Rocha, Daniel Figueiredo &amp; Manuel F. Silva. <em>IEEE 7th Iberian Robotics Conference (ROBOT)</em>, pp. 1–7, 2024.</p></div></div>
+<div class="pub"><span class="pub-num">04</span><div>
+<h3>The Role of Robotics: Automation in Shoe Manufacturing</h3>
+<p>Pedro A. Dias, Marcelo R. Petry &amp; Luís F. Rocha. <em>IEEE/ASME International Conference on Mechatronic and Embedded Systems and Applications (MESA)</em>, pp. 1–8, 2024.</p></div></div>
 </section>
-<section id="awards"><h2>Awards</h2>
-<div class="item"><p class="when">2025 · Portuguese Society of Robotics</p>
-<h3>Best National Dissertation in Robotics</h3>
-<p>For the MSc dissertation <em>Path Planning for a Robotic Manipulator in Constrained Workspaces</em> (20/20), on trajectory planning for manipulators in spatially constrained environments using ROS and MoveIt.</p></div>
-<div class="item"><p class="when">2018 · Portuguese Society of Chemistry</p>
-<h3>ChemRUs — 1st place</h3>
-<p>Winning video <em>The Journey of Mr. Copper</em> on copper recycling, among 30 entries.</p></div>
+
+<section id="awards">
+<div class="sec-head"><span class="sec-label">07 · Awards</span><h2>Recognition</h2></div>
+<div class="item"><p class="when">2025<br>Portuguese Society of Robotics</p>
+<div><h3>Best National Dissertation in Robotics</h3>
+<p>For the MSc dissertation <em>Path Planning for a Robotic Manipulator in Constrained Workspaces</em> (20/20), on trajectory planning for manipulators in spatially constrained environments using ROS and MoveIt.</p></div></div>
+<div class="item"><p class="when">2018<br>Portuguese Society of Chemistry</p>
+<div><h3>ChemRUs — 1st place</h3>
+<p>Winning video <em>The Journey of Mr. Copper</em> on copper recycling, among 30 entries.</p></div></div>
+<p class="lede" style="margin-top:2rem">Languages: Portuguese (native), English (C1), Spanish (B1).</p>
 </section>
-<section id="skills"><h2>Skills</h2>
-<p class="tags"><span>ROS / ROS 2</span><span>MoveIt</span><span>Motion planning</span><span>Learning from Demonstration</span><span>Imitation learning</span><span>Robotic perception</span><span>Deep learning</span><span>Human–robot interaction</span><span>LLM integration</span><span>Industrial robotic cells</span><span>AMR</span><span>VisualComponents</span><span>Python</span><span>C / POSIX</span><span>Operating systems</span><span>Scrum / Kanban</span></p>
-<p>Languages: Portuguese (native), English (C1), Spanish (B1).</p>
-</section>
-<section id="contact"><h2>Contact</h2>
-<p>For research collaboration, relay-d questions or speaking invitations, email <a href="mailto:pedro.a.dias@inesctec.pt">pedro.a.dias@inesctec.pt</a> or reach me on <a href="https://github.com/pascd">GitHub</a>, <a href="https://www.linkedin.com/in/pedro-afonso-dias/">LinkedIn</a>, <a href="https://orcid.org/0009-0001-2476-9223">ORCID</a> or <a href="https://scholar.google.com/citations?user=jatPAM4AAAAJ&amp;hl=pt-PT">Google Scholar</a>.</p>
+
+<section id="contact">
+<div class="sec-head"><span class="sec-label">08 · Contact</span><h2>Let's talk robots</h2></div>
+<p class="lede">For research collaboration, relay-d questions or speaking invitations, email <a class="text-link" href="mailto:pedro.a.dias@inesctec.pt">pedro.a.dias@inesctec.pt</a> or reach me on <a class="text-link" href="https://github.com/pascd">GitHub</a>, <a class="text-link" href="https://www.linkedin.com/in/pedro-afonso-dias/">LinkedIn</a>, <a class="text-link" href="https://orcid.org/0009-0001-2476-9223">ORCID</a> or <a class="text-link" href="https://scholar.google.com/citations?user=jatPAM4AAAAJ&amp;hl=pt-PT">Google Scholar</a>.</p>
 </section>
 </main>
-<footer>Pedro Afonso Dias · INESC TEC (CRIIS) · Porto, Portugal</footer>
-</div>
+
+<footer>
+<span>Pedro Afonso Dias · INESC TEC (CRIIS) · Porto, Portugal</span>
+<span><a class="text-link" href="https://github.com/pascd/pascd.github.io">Source on GitHub</a></span>
+</footer>
 </body>
 </html>
